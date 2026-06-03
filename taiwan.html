@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laura Bakery｜品牌官網</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Serif TC", "Georgia", serif;
+      background: #f8f1ec;
+      color: #4c3a32;
+      line-height: 1.9;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 18px 8%;
+      background: rgba(255, 250, 246, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+      box-shadow: 0 4px 20px rgba(80,60,45,0.06);
+    }
+
+.logo img{
+    height:150px;
+    width:auto;
+    display:block;
+}
+
+    .nav-links a {
+      margin-left: 24px;
+      font-size: 14px;
+      color: #6d554b;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to right, rgba(248,241,236,0.92), rgba(248,241,236,0.35)),
+        url("images/hero.jpg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 120px 8% 80px;
+    }
+
+    .hero-content {
+      max-width: 580px;
+    }
+
+    .eyebrow {
+      color: #a67868;
+      letter-spacing: 4px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 72px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #6d554b;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background: #9f6f61;
+      color: white;
+      border-radius: 999px;
+      font-size: 15px;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #7f554a;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title span {
+      color: #a67868;
+      letter-spacing: 3px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      font-weight: 400;
+      margin-top: 10px;
+    }
+
+    .about-box {
+      max-width: 850px;
+      margin: auto;
+      background: #fffaf6;
+      padding: 50px;
+      border-radius: 34px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(80,60,45,0.08);
+    }
+
+    .schedule {
+      background: #efe1d8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #fffaf6;
+      border-radius: 30px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(80,60,45,0.07);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card h3 {
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      color: #6d4f45;
+    }
+
+    .card p {
+      color: #7d675e;
+      font-size: 15px;
+    }
+
+    .price {
+      margin-top: 18px;
+      font-size: 22px;
+      color: #9f6f61;
+      font-weight: bold;
+    }
+
+    .box-section {
+      background: #fdf8f5;
+    }
+
+    .box-card {
+      text-align: left;
+    }
+
+    .box-card h3,
+    .box-card .price,
+    .note {
+      text-align: center;
+    }
+
+    .box-card ul {
+      list-style: none;
+      margin-top: 18px;
+    }
+
+    .box-card li {
+      padding: 5px 0;
+      color: #6d554b;
+    }
+
+    .note {
+      margin-top: 18px;
+      color: #9f6f61;
+      font-weight: bold;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact-box {
+      max-width: 700px;
+      margin: auto;
+      background: #fffaf6;
+      padding: 50px 28px;
+      border-radius: 34px;
+      box-shadow: 0 15px 40px rgba(80,60,45,0.08);
+    }
+
+    .contact-box p {
+      margin: 8px 0;
+    }
+
+    .floating-line {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: #9f6f61;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      z-index: 1000;
+      box-shadow: 0 8px 22px rgba(80,60,45,0.25);
+    }
+
+    footer {
+      background: #4c3a32;
+      color: white;
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 14px 6%;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        background:
+          linear-gradient(rgba(248,241,236,0.84), rgba(248,241,236,0.84)),
+          url("images/hero.jpg");
+        background-size: cover;
+        background-position: center;
+        padding: 120px 6% 70px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      section {
+        padding: 76px 6%;
+      }
+
+      .about-box {
+        padding: 34px 24px;
+      }
+
+      .section-title h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+ <div class="logo">
+    <img src="images/logo.png" alt="Laura Bakery Logo">
+</div>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#croissants">Croissants</a>
+      <a href="#box">Catering</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Handcrafted Bread・Cakes・Coffee</div>
+      <h1></h1>
+      <p>
+        以優質食材與手作溫度，製作每一份麵包與甜點，
+        為日常帶來簡單而美好的味覺體驗。
+      </p>
+      <a class="btn" href="https://line.me/R/ti/p/@415axgwu" target="_blank">
+        加入 LINE 預訂
+      </a>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="section-title">
+      <span>About</span>
+      <h2>關於我們</h2>
+    </div>
+
+    <div class="about-box">
+      <p>
+        歡迎來到 Laura Bakery。<br><br>
+        Less is more 是主廚心目中最純粹的烘焙設計靈感，樸素的麵包與蛋糕卻能為生活添加微微的幸福時光。
+      </p>
+      <br>
+      </div>
+  </section>
+
+  <section id="schedule" class="schedule">
+    <div class="section-title">
+      <span>Schedule</span>
+      <h2>週品項</h2>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>週一</h3>
+        <p>日本抹茶蛋糕</p>
+      </div>
+
+      <div class="card">
+        <h3>週二</h3>
+        <p>塩奶油捲</p>
+        <p>全麥吐司</p>
+      </div>
+
+      <div class="card">
+        <h3>週四・週五</h3>
+        <p>可頌系列</p>
+      </div>
+
+      <div class="card">
+        <h3>飲品</h3>
+        <p>手沖咖啡</p>
+        <p>冷萃咖啡</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="croissants">
+    <div class="section-title">
+      <span>Croissants</span>
+      <h2>可頌系列</h2>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>原味可頌</h3>
+        <p>Classic Croissant</p>
+        <div class="price">NT$60</div>
+      </div>
+
+      <div class="card">
+        <h3>焦糖海鹽可頌</h3>
+        <p>Caramel Sea Salt</p>
+        <div class="price">NT$65</div>
+      </div>
+
+      <div class="card">
+        <h3>杏仁奶油可頌</h3>
+        <p>Almond Cream</p>
+        <div class="price">NT$75</div>
+      </div>
+
+      <div class="card">
+        <h3>法國巧克力可頌</h3>
+        <p>Chocolate Croissant</p>
+        <div class="price">NT$75</div>
+      </div>
+
+      <div class="card">
+        <h3>小可頌</h3>
+        <p>Mini Croissants</p>
+        <div class="price">NT$80／袋</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="box" class="box-section">
+    <div class="section-title">
+      <span>Catering Box</span>
+      <h2>午茶餐盒</h2>
+    </div>
+
+    <div class="grid">
+      <div class="card box-card">
+        <h3>Petit Box輕享餐盒</h3>
+        <div class="price">NT$120</div>
+        <p>適合早餐會議、茶會點心</p>
+        <ul>
+          <li>塩奶油捲</li>
+          <li>全麥吐司</li>
+          <li>杏仁瓦片</li>
+          <li>初茗紅茶</li>
+        </ul>
+        <div class="note">需提前3天預訂</div>
+      </div>
+
+      <div class="card box-card">
+        <h3>Classic Box經典餐盒</h3>
+        <div class="price">NT$180</div>
+        <p>適合商務會議、教育訓練</p>
+        <ul>
+          <li>塩奶油捲</li>
+          <li>日本抹茶蛋糕</li>
+          <li>開心果杏仁瓦片</li>
+          <li>小農水果沙拉(附芥末籽醬)</li>
+        </ul>
+        <div class="note">需提前7天預訂</div>
+      </div>
+
+      <div class="card box-card">
+        <h3>Signature Box精選餐盒</h3>
+        <div class="price">NT$350</div>
+        <p>適合貴賓接待、品牌活動</p>
+        <ul>
+          <li>塩奶油捲</li>
+          <li>全麥厚吐司(附草莓醬）</li>
+          <li>日本抹茶蛋糕</li>
+          <li>小農水果沙拉(附芥末籽醬)</li>
+          <li>冷萃冰美式</li>
+        </ul>
+        <div class="note">需提前 14 天預訂</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="section-title">
+      <span>Contact</span>
+      <h2>聯絡我們</h2>
+    </div>
+
+    <div class="contact-box">
+      <p><strong>Laura Bakery</strong></p>
+      <p>營業時間｜週一至週五 09:00–16:00</p>
+      <p>週三、六日店休</p>
+      <p>電話｜03-846-5418</p>
+      <p>LINE｜@415axgwu</p>
+      <br>
+      <a class="btn" href="https://line.me/R/ti/p/@415axgwu" target="_blank">
+        立即加入 LINE
+      </a>
+    </div>
+  </section>
+
+  <a class="floating-line" href="https://line.me/R/ti/p/@415axgwu" target="_blank">
+    LINE 預訂
+  </a>
+
+  <footer>
+    Thank you for choosing Laura Bakery<br>
+    EST. 2023
+  </footer>
+
+</body>
+</html>
